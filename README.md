@@ -4,7 +4,7 @@ You have a report that prints three insights and saves two charts (`report.py`).
 
 **Use the tests to get started.** `test_serve.py` is already written and it already fails. You are done when `python -m pytest` says `8 passed`. Run it first, read what it asks for, and work from there.
 
-**For:** a pair that has finished Tuesday's analytics slice, or anyone who wants to try this without their own project data. It uses the sample `data/trades.csv`.
+**For:** a pair that has finished Tuesday's analytics slice, or anyone who wants to try this without their own project data. It uses the sample `data/trades.csv`.  
 **Time:** about 45 minutes. That is an estimate. 
 
 ## What is in this folder
@@ -78,7 +78,7 @@ Try the shortcut first if you want to see why: serve `name` straight from `OUT`.
 - `python serve.py` runs, and `http://127.0.0.1:5055` shows the report text and both charts in your browser.
 - `http://127.0.0.1:5055/charts/report.py` is a 404 in the browser, and `curl http://127.0.0.1:5055/api/insights` returns the JSON.
 
-Post `serve-it done` in the class chat. Stuck for 5 minutes? Post what you tried.
+Stuck for 5 minutes? Share what you tried.
 
 ## The tests can't see everything
 
