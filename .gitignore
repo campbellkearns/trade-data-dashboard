@@ -1,0 +1,15 @@
+# Virtual environment
+.venv/
+
+# Python and pytest caches
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Written every time report.py or serve.py runs
+dashboard_asset_class.png
+dashboard_weekly_trend.png
+dashboard_data_loaded.csv
+
+# macOS
+.DS_Store
