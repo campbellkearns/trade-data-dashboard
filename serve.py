@@ -33,14 +33,7 @@ summary = buf.getvalue()
 #     jsonify cannot take a pandas Series or a Timestamp.
 #     Convert first.
 #     Only GET is allowed: a POST gets 405 for free.
-@app.get("/api/insights")
-def api_insights():
-    return jsonify(
-        top_asset_class=insights["top_asset_class"],
-        asset_share_pct=insights["asset_share"].to_dict(),
-        advisor_ratio=float(insights["advisor_ratio"]),
-        weekly_value={f"{d:%Y-%m-%d}": float(v) for d, v in insights["weekly"].items()},
-    )
+
 
 
 # >>> BEAT 3 (serve): the charts, from a short list of names
@@ -48,32 +41,14 @@ def api_insights():
 #     folder: /charts/report.py would hand out your code.
 #     Look the name up instead.
 
-CHARTS = {
-    "asset_class": "dashboard_asset_class.png",
-    "weekly": "dashboard_weekly_trend.png",
-}
-
-@app.get("/charts/<name>")
-def chart(name):
-    if name not in CHARTS:
-        abort(404)
-    return send_from_directory(OUT, CHARTS[name])
-
 
 # >>> BEAT 4 (serve): a page for people
 #     render_template_string escapes the values.
 #     Open "/" in a browser.
 
-PAGE = """<!doctype html>
-<title>Trading Report - Dashboard</title><h1>Trading activity report</h1>
-<pre>{{ summary }}</pre>
-{% for key in charts %}<img src="/charts/{{ key }}" width=480>
-{% endfor %}
-"""
 
-@app.get("/")
-def home():
-    return render_template_string(PAGE, summary=summary, charts=CHARTS)
+
+
 
 if __name__ == "__main__":
     # debug reloads on save. Keep it on 127.0.0.1 (your machine
